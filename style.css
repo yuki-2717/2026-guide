@@ -1,0 +1,527 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-style: normal;
+
+  padding-bottom: 100px;
+}
+
+header {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: white;
+}
+
+/* ベージュ部分 */
+
+header::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 35vh;
+  background: #fdf5dd;
+  top: 0;
+  left: 0;
+}
+
+/* タイトル */
+
+.title {
+  position: absolute;
+  top: 8%;
+  left: 5%;
+  z-index: 5;
+}
+
+.title h1 {
+  font-size: clamp(28px, 3vw, 52px);
+  line-height: 1.3;
+  font-weight: bold;
+}
+
+/* 右の円 */
+
+.circle-right {
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  background: #ddd;
+  border-radius: 50%;
+  top: -10vw;
+  right: -8vw;
+}
+
+/* 左の円 */
+
+.circle-left {
+  position: absolute;
+  width: 35vw;
+  height: 35vw;
+  background: #ddd;
+  border-radius: 50%;
+  left: -8vw;
+  top: 38vh;
+}
+
+/* 斜めライン */
+
+.line {
+  position: absolute;
+  background: white;
+  transform: rotate(-42deg);
+  opacity: 0.8;
+}
+
+.line1 {
+  width: 40vw;
+  height: 18px;
+  top: 27vh;
+  left: 18vw;
+}
+
+.line2 {
+  width: 34vw;
+  height: 10px;
+  top: 32vh;
+  left: 20vw;
+}
+
+.line3 {
+  width: 25vw;
+  height: 7px;
+  top: 36vh;
+  left: 25vw;
+}
+
+/* 肉球 */
+
+.paw {
+  position: absolute;
+  width: 70px;
+}
+
+.paw1 {
+  right: 28%;
+  bottom: 25%;
+}
+
+.paw2 {
+  right: 17%;
+  bottom: 18%;
+}
+
+.paw3 {
+  right: 30%;
+  bottom: 8%;
+}
+
+.paw4 {
+  right: 5%;
+  bottom: 7%;
+}
+
+/* メニュー */
+
+#menu-btn {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  font-size: 42px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 100;
+}
+
+/* ハンバーガーボタン */
+
+.menu-btn {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  background: none;
+  border: none;
+  font-size: 45px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+/* メニュー */
+
+.menu {
+  position: fixed;
+  top: 0;
+  right: -300px;
+  width: 300px;
+  height: 100vh;
+  background: white;
+  transition: 0.3s;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.menu.open {
+  right: 0;
+}
+
+.menu ul {
+  list-style: none;
+  margin-top: 100px;
+}
+
+.menu li {
+  padding: 20px 30px;
+  border-bottom: solid 1px #ddd;
+}
+
+.menu a {
+  text-decoration: none;
+  color: black;
+  font-size: 20px;
+}
+
+/*犬を飼うのに大切なこと*/
+
+.important {
+  width: 90%;
+  max-width: 1200px;
+  margin: 100px auto;
+}
+
+.important h2 {
+  font-size: 40px;
+  margin-bottom: 70px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  margin-bottom: 120px;
+}
+
+.image {
+  width: 250px;
+  height: 250px;
+  flex-shrink: 0;
+}
+
+/*画像*/
+
+.placeholder {
+  background-color: #d9d9d9;
+  border-radius: 50%;
+  border: 3px dashed #999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #666;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.image img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.text {
+  flex: 1;
+  font-size: 24px;
+
+  line-height: 1.8;
+}
+
+/* お迎えする準備 */
+
+.prepare {
+  width: 90%;
+  max-width: 1400px;
+  margin: 120px auto;
+}
+
+.prepare h2 {
+  font-size: 40px;
+  margin-bottom: 60px;
+}
+
+.prepare-content {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.prepare-text {
+  flex: 0 0 300px;
+  /* 左側を300px固定 */
+}
+
+.prepare-text h3 {
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.prepare-text ul {
+  padding-left: 30px;
+}
+
+.prepare-text li {
+  font-size: 24px;
+  line-height: 2.2;
+}
+
+/* 画像の代わり */
+
+.prepare-image {
+  flex: 1;
+  min-width: 0;
+  /* ← これが重要！ */
+
+  height: 420px;
+  background: #ddd;
+  border-radius: 40px;
+}
+
+/* ---------- ガイド ---------- */
+
+.guide {
+  width: 90%;
+  max-width: 1200px;
+  margin: 120px auto;
+}
+
+.guide-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 120px;
+}
+
+.guide-text {
+  width: 35%;
+}
+
+.guide-text h2 {
+  font-size: 38px;
+  margin-bottom: 40px;
+}
+
+.guide-text p {
+  font-size: 24px;
+  line-height: 2;
+}
+
+.guide-image {
+  width: 55%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.circle {
+  width: 380px;
+  height: 380px;
+  background: #ddd;
+  border-radius: 50%;
+}
+
+.detail-btn {
+  position: absolute;
+  bottom: 0;
+  right: 40px;
+  width: 180px;
+  height: 55px;
+  border-radius: 999px;
+  background: #b3b3b3;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  transition: 0.3s;
+}
+
+.detail-btn:hover {
+  background: #8f8f8f;
+}
+
+/* 環境づくり */
+
+.environment {
+  width: 90%;
+  max-width: 1200px;
+  margin: 120px auto;
+}
+
+.environment h2 {
+  font-size: 38px;
+  margin-bottom: 50px;
+}
+
+.environment-image {
+  width: 100%;
+  height: 400px;
+  background: #ddd;
+  border-radius: 20px;
+  margin-bottom: 60px;
+}
+
+.environment-text {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.point {
+  position: relative;
+  padding-left: 35px;
+}
+
+.point::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid black;
+  border-radius: 50%;
+}
+
+.point h3 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.point p {
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+/*フッター*/
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  z-index: 1000;
+}
+
+.footer img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dog-footer {
+  position: fixed;
+  right: 20px;
+  bottom: 0;
+  z-index: 999;
+}
+
+.dog {
+  width: 180px;
+}
+
+.tail {
+  position: absolute;
+  left: 5px;
+  bottom: 80%;
+
+  width: 60px;
+
+  transform-origin: right center;
+
+  animation: wag 0.5s ease-in-out infinite;
+}
+
+@keyframes wag {
+  0% {
+    transform: rotate(-15deg);
+  }
+
+  50% {
+    transform: rotate(15deg);
+  }
+
+  100% {
+    transform: rotate(-15deg);
+  }
+}
+
+/*ローディングアニメ*/
+
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #fdf5dd;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+.loader {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.ring {
+  position: absolute;
+
+  inset: 0;
+
+  border: 8px solid transparent;
+  border-top: 8px solid #555;
+  border-right: 8px solid #555;
+
+  border-radius: 50%;
+
+  animation: spin 1.2s linear infinite;
+}
+
+.dog {
+  position: absolute;
+
+  width: 90px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+/*回転*/
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
